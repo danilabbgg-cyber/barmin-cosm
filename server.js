@@ -7,11 +7,8 @@ app.use(cors());
 app.use(express.json());
 
 const pool = new Pool({
-    user: 'postgres',
-    host: 'localhost',
-    database: 'cosmetics_store',
-    password: 'barakuda',
-    port: 5432,
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false }
 });
 
 app.get('/api/products', async (req, res) => {
@@ -82,6 +79,7 @@ app.post('/api/cart', async (req, res) => {
     }
 });
 
-app.listen(3000, () => {
-    console.log('Сервер работает на http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Сервер работает на порту ${PORT}`);
 });
